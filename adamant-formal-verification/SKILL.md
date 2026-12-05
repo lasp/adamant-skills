@@ -62,11 +62,11 @@ end My_Component;
 ## Using This Skill With the Vendor GNATprove Skill
 
 When a `gnatprove` skill from the toolchain vendor is available alongside this one, it is
-authoritative for raw tool mechanics (invocation, proof levels, counterexamples, SPARK
-language idioms, floating-point and overflow references). This skill is authoritative for
-everything Adamant-specific: logic-package factoring, `all.prove.yaml`, `admt prove`
-integration, and the framework's own type/generation constraints. Read the vendor skill for
-the tool; read this one for how the tool meets the framework.
+authoritative for raw tool mechanics (invocation, proof levels, release-specific behavior,
+proof integrity) and links the SPARK User's Guide for language idioms, floating point and
+overflow. This skill is authoritative for everything Adamant-specific: logic-package factoring,
+`all.prove.yaml`, `admt prove` integration, and the framework's own type/generation constraints.
+Read the vendor skill for the tool; read this one for how the tool meets the framework.
 
 One documented override applies when following the vendor guidance:
 

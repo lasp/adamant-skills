@@ -26,8 +26,8 @@ is integer arithmetic, so:
   worst-case error of one `'Small`, statable and provable rather than estimated.
 
 Prefer fixed-point when you control the type choice and the dynamic range is bounded. Cross-link
-`integer-logic-conversion.md` (the same widen-before-combining discipline applies) and the
-vendor `gnatprove` skill's floating-point reference (the contrast case).
+`integer-logic-conversion.md` (the same widen-before-combining discipline applies) and the SPARK
+User's Guide appendix "Semantics of Floating Point Operations" (the contrast case).
 
 ## Declare a type that means what the hardware means
 
@@ -110,8 +110,8 @@ Where a negative range genuinely flows through with no clamp, write floor explic
 
 The bracketing postcondition holds whatever expression computes the result, and downstream
 monotonicity and exactness lemmas lean on it rather than on the shift. The same toward-zero-versus-
-floor split applies to plain integer shifts; the vendor gnatprove skill's overflow-pattern
-reference is the companion.
+floor split applies to plain integer shifts; the SPARK User's Guide sections "Overflow Modes"
+and "Scalar Ranges" are the companion.
 
 ## Bound products before summing, in the body AND the contract
 
