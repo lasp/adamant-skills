@@ -128,17 +128,20 @@ A review covers one or more of these artifact types:
 
 ### Main Procedure Init Sequence
 The `main.adb` init sequence MUST follow this exact order:
-1. `Assembly.Init_Base` (active assemblies only -- allocates queues)
+1. `Assembly.Init_Base` (generated when any component has a queue or an arrayed connector sized by the assembly -- allocates queues and connector arrays)
 2. `Assembly.Set_Id_Bases` (assigns event/command/DP IDs)
-3. `Assembly.Connect_Components` (wires connectors)
-4. `Assembly.Init_Components` (calls component Init -- only if any component has `init:` in YAML)
-5. `Assembly.Start_Components` (starts active tasks -- MUST come BEFORE Set_Up)
-6. `Assembly.Set_Up_Components` (registers commands, data products)
+3. `Assembly.Set_Parameter_Defaults` (sets and validates default parameter values -- only if any component has parameters)
+4. `Assembly.Connect_Components` (wires connectors)
+5. `Assembly.Init_Components` (calls component Init -- only if any component has `init:` in YAML)
+6. `Assembly.Start_Components` (starts active tasks -- MUST come BEFORE Set_Up)
+7. `Assembly.Set_Up_Components` (registers commands, data products)
 
 - [ ] Sequence matches this exact order (no reordering, no missing steps)
 - [ ] `Start_Components` appears BEFORE `Set_Up_Components`
+- [ ] `Set_Parameter_Defaults` called after `Set_Id_Bases` whenever any component has parameters
 - [ ] `Init_Components` only called if at least one component has `init:` in YAML
-- [ ] `Init_Base` and `Start_Components` omitted for all-passive assemblies
+- [ ] `Start_Components` omitted for all-passive assemblies
+- [ ] `Init_Base` called whenever the assembly generates one -- a passive component with a queue or an assembly-sized arrayed connector generates it too; omit the call only when no component does
 - [ ] Infinite loop present for active assemblies (process would exit otherwise)
 
 ### Common Assembly Mistakes
