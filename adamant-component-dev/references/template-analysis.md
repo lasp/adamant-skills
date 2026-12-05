@@ -186,6 +186,7 @@ not overriding function {{ connector.name }} (Self : in Base_Instance{% if conne
 **Built-in lifecycle methods:**
 - `Set_Id_Bases` (when component has commands/events/data products)
 - `Map_Data_Dependencies` (when data_dependencies.yaml exists)
+- `Set_Parameter_Defaults` (when component has parameters)
 - `Init_Base` (when init_base section in YAML)
 
 ## Connector Count Edge Cases

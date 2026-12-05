@@ -450,6 +450,7 @@ procedure Main is
 begin
    Assembly_Name.Init_Base;
    Assembly_Name.Set_Id_Bases;
+   Assembly_Name.Set_Parameter_Defaults;
    Assembly_Name.Connect_Components;
    Assembly_Name.Init_Components;
    delay until Clock + Milliseconds (1000);
@@ -466,6 +467,8 @@ end Main;
 **CRITICAL**: `Start_Components` is generated ONLY for assemblies with active components (those with tasks). Omit it and the infinite loop for all-passive assemblies: the process exits after setup.
 
 **CRITICAL**: `Init_Base` is generated whenever any component has a queue or an arrayed connector sized by the assembly (`count: 0`). Passive components with an async connector, such as `Product_Packetizer` or `Limiter`, have a queue too. So an all-passive assembly can still require `Init_Base`: call it whenever the assembly generates one. **Edge case**: If an all-passive assembly has ONLY `ignore` connections (no real wiring), `Connect_Components` may not be generated either -- check the generated spec before calling it.
+
+**CRITICAL**: `Set_Parameter_Defaults` is generated when any component has parameters. It sets each component's default parameter values, including any the assembly model replaces, and asserts that they pass parameter validation. Call it after `Set_Id_Bases` and before `Connect_Components`.
 
 **CRITICAL**: `Init_Components` is ONLY generated when at least one component in the assembly has an `init:` section in its component YAML. If no component has `init:`, omit the `Init_Components` call from main.
 

@@ -604,6 +604,8 @@ begin
    Assembly_Name.Init_Base;
    Put_Line ("Set_Id_Bases...");
    Assembly_Name.Set_Id_Bases;
+   Put_Line ("Set_Parameter_Defaults...");
+   Assembly_Name.Set_Parameter_Defaults;
    Put_Line ("Connect_Components...");
    Assembly_Name.Connect_Components;
    Put_Line ("Init_Components...");

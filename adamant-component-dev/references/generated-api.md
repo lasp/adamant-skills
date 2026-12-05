@@ -216,7 +216,7 @@ Exception: Tick handlers may use `Arg.Time` from the tick itself if appropriate.
 
 ### Assembly Lifecycle (generated)
 
-`Init_Base` -> `Set_Id_Bases` -> `Connect_Components` -> `Init_Components` -> `Start_Components` -> `Set_Up_Components`
+`Init_Base` -> `Set_Id_Bases` -> `Set_Parameter_Defaults` -> `Connect_Components` -> `Init_Components` -> `Start_Components` -> `Set_Up_Components`
 
 `Set_Id_Bases` also calls each component's `Map_Data_Dependencies`.
 
