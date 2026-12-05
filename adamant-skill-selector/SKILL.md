@@ -201,8 +201,8 @@ Every passthrough accepts an optional path argument; see `CLAUDE.md` for the ful
 - `adamant-component-dev` -- if adding SPARK to a component's logic
 - `adamant-build-system` -- if debugging prove build path issues
 - The toolchain vendor's `gnatprove` skill, when available -- authoritative for raw tool
-  mechanics and SPARK language idioms; `adamant-formal-verification` covers how they meet
-  the framework and states the one override that applies
+  mechanics and links the SPARK User's Guide for language idioms; `adamant-formal-verification`
+  covers how they meet the framework and states the one override that applies
 
 ### SPARK extraction into logic packages
 **Load:** `adamant-spark-logic-packages`
