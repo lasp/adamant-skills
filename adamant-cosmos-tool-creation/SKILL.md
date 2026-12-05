@@ -51,12 +51,14 @@ build vs the tool's systemjs build); keep a custom widget in its own plugin.
 
 ## Quick Start (full tool, rung 3)
 
-1. Scaffold with the OpenC3 generator (inside the node build container):
-   `openc3.sh cli generate tool 'Display Name' <tool_name>` -- emits
+1. Scaffold with the OpenC3 generator (inside the node build container, from
+   the plugin folder): `openc3.sh cli generate tool 'Display Name'`. It takes
+   one name and derives `<tool_name>` from it, lowercased with spaces and
+   dashes removed (`'Mission Planner'` gives `missionplanner`). It emits
    `src/App.vue`, `src/main.js`, `src/router.js`,
    `src/tools/<tool_name>/<tool_name>.vue`, `package.json`, `vite.config.js`.
    (Or copy an existing tool directory and rename the identifier throughout.)
-2. Declare it in `plugin.txt`:
+2. Declare it in `plugin.txt` (the generator appends this line):
 
 ```
 TOOL <tool_name> "Display Name"
