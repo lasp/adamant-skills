@@ -146,6 +146,13 @@ MICROSERVICE <FolderName> <instance-name>
   bucket at install.
 - `ROUTE_PREFIX` is the whole mechanism by which a browser tool reaches a custom
   backend: external `/<prefix>/...` is proxied to the microservice's `PORT`.
+- Since COSMOS 7.6.0 a `ROUTE_PREFIX` may use only letters, digits, `_`, `-`
+  and `/`. Its first segment may not be one that COSMOS routes itself:
+  `openc3-api`, `script-api`, `tools`, `files`, `login`, `js`, `css`, `fonts`,
+  `icons`, `img`, `assets`, `auth`, `metrics`, `grafana` or `mcp`. Install then
+  fails with `Invalid ROUTE_PREFIX '<prefix>': '/<segment>' is reserved by
+  COSMOS`. A first segment that only starts with one of those words, such as
+  `/openc3-api-custom`, is allowed.
 - Other modifiers exist (`CONTAINER`, `SECRET`, `TARGET_NAME`, `TOPIC`,
   `OPTION`, `SHARD`/`DB_SHARD`, `STOPPED`); the four above cover a tool backend.
 

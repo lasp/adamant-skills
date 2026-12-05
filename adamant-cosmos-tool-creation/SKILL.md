@@ -198,7 +198,10 @@ validation yourself (see the archetypes reference).
    subscription or `add` payload.
 7. **Custom microservice endpoint 404 / not reachable** -- `ROUTE_PREFIX` not
    declared, or the tool used an absolute host instead of a relative
-   `/<route_prefix>/...` URL under the current origin.
+   `/<route_prefix>/...` URL under the current origin. On COSMOS 7.6.0 and
+   later, a prefix with a reserved first segment or another character than
+   letters, digits, `_`, `-` and `/` fails the install with `Invalid
+   ROUTE_PREFIX` instead (see the reference).
 8. **Custom microservice trusts the caller** -- raw-websocket microservices are
    unauthenticated; gate destructive actions and validate tokens yourself.
 9. **Animated/WebGL tool degrades after navigating away and back a few times**
