@@ -105,6 +105,11 @@ elapsed = wait_check_expression("some_expression", timeout, polling_rate=0.25)
 elapsed = wait_check_packet("TARGET", "PACKET", num_packets, timeout)
 ```
 
+Since COSMOS 7.5.0, `check`, `wait` and `wait_check` read the value after the comparison as a
+literal: a number, a quoted string or a list. Arithmetic there, such as `"T P I == {before}+1"`,
+fails with `Unable to parse operand`. Compute the value in Python first (`== {before + 1}`), or
+use the `_expression` form, which still evaluates its whole string.
+
 **Pattern summary:**
 
 | Pattern | On success | On timeout |
