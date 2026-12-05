@@ -114,6 +114,8 @@ with:
 
 This avoids unreferenced package warnings and keeps generated code clean.
 
+**Plain ASCII only in model text**: Every `description:` in component and feature model YAML must be plain ASCII. Text pasted from ICDs or datasheets often brings curly quotes, em dashes, and micro signs -- replace them with `"`, `'`, `--`, and `u`. These descriptions flow into the generated command and telemetry definitions, and a tool that reads those files without UTF-8 fails on such characters.
+
 ## Feature Model Formats
 
 ```yaml
