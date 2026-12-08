@@ -5,7 +5,7 @@ description: Route Adamant framework tasks to the correct skill(s). Load this FI
 
 # Adamant Skill Selector
 
-You have 27 Adamant skills totaling ~26200 lines (with references). Loading all of them wastes context. This skill maps your task to the 1-2 skills you actually need.
+You have 28 Adamant skills totaling ~26700 lines (with references). Loading all of them wastes context. This skill maps your task to the 1-2 skills you actually need.
 
 **After reading this file, read the skill(s) indicated for your task. Do not load skills you don't need.**
 
@@ -215,6 +215,19 @@ Every passthrough accepts an optional path argument; see `CLAUDE.md` for the ful
 
 **Also load:** `adamant-formal-verification` (contract mechanics, ghost code, proof debugging)
 
+### Measuring a change on the target (bytes, proof status, instruction counts)
+**Load:** `adamant-implementation-metrics`
+- Object text/rodata and bytes added to a linked image for two variants of a unit, measured
+  with the project's cross toolchain inside the container (`admt env exec`)
+- Static instruction counts and `gnatprove.out` totals as review fields
+- Reading rules: judge on the image, not the object; contracts need the policy block
+  under `-gnata`; cycles come from Renode, not from counts
+- Framework production and safe profiles, with the project target's own switches added
+
+**Also load if needed:**
+- `adamant-code-review` -- when the measurement decides a review
+- `adamant-spark-logic-packages` -- when the variants are SPARK extractions
+
 ### Code style checking and compliance
 **Load:** `adamant-style`
 - Ada style rules (gnat warnings, whitespace, short-circuit operators, casing)
@@ -264,6 +277,7 @@ Every passthrough accepts an optional path argument; see `CLAUDE.md` for the ful
 | Split assembly into subassemblies | subassemblies | assembly-dev |
 | Create system architecture from scratch | assembly-dev | framework-components |
 | Start a new Adamant project | project-setup | build-system |
+| Measure what a change costs on the target (image bytes, proof status, instruction count); compare two implementation forms | implementation-metrics | code-review, spark-logic-packages |
 | Run/monitor assembly at runtime | assembly-dev (runtime ref) | -- |
 | Debug running assembly misbehavior (hangs, stalls, crashes, watchdog faults) | debugging | assembly-dev (runtime ref) |
 | Interpret assembly runtime telemetry (events, queues) | assembly-dev (runtime ref) | debugging |
