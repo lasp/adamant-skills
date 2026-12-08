@@ -146,7 +146,10 @@ wait_check_expression(
     f"tlm('<TARGET> <Status_Packet> <Command_Router_Instance>-Command_Success_Count-Value') == {before}+1", 10)
 ```
 Always baseline a free-running counter and check the delta -- never an absolute value (counters do
-not start at zero on a warm re-run).
+not start at zero on a warm re-run). Keep `wait_check_expression` for this check: since COSMOS 7.5.0,
+`check`, `wait` and `wait_check` read the value after the comparison as a literal, so
+`wait_check("... == {before}+1", 10)` fails with `Unable to parse operand`. With `wait_check`,
+compute the value first: `== {before + 1}`.
 
 **Simulation time vs wall-clock:** if the FSW runs in simulation time, use the project's sim-time
 wait helpers (derived from a housekeeping packet's sequence count), not wall-clock `wait`. Reserve

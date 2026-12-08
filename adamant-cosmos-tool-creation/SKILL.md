@@ -51,12 +51,14 @@ build vs the tool's systemjs build); keep a custom widget in its own plugin.
 
 ## Quick Start (full tool, rung 3)
 
-1. Scaffold with the OpenC3 generator (inside the node build container):
-   `openc3.sh cli generate tool 'Display Name' <tool_name>` -- emits
+1. Scaffold with the OpenC3 generator (inside the node build container, from
+   the plugin folder): `openc3.sh cli generate tool 'Display Name'`. It takes
+   one name and derives `<tool_name>` from it, lowercased with spaces and
+   dashes removed (`'Mission Planner'` gives `missionplanner`). It emits
    `src/App.vue`, `src/main.js`, `src/router.js`,
    `src/tools/<tool_name>/<tool_name>.vue`, `package.json`, `vite.config.js`.
    (Or copy an existing tool directory and rename the identifier throughout.)
-2. Declare it in `plugin.txt`:
+2. Declare it in `plugin.txt` (the generator appends this line):
 
 ```
 TOOL <tool_name> "Display Name"
@@ -196,7 +198,10 @@ validation yourself (see the archetypes reference).
    subscription or `add` payload.
 7. **Custom microservice endpoint 404 / not reachable** -- `ROUTE_PREFIX` not
    declared, or the tool used an absolute host instead of a relative
-   `/<route_prefix>/...` URL under the current origin.
+   `/<route_prefix>/...` URL under the current origin. On COSMOS 7.6.0 and
+   later, a prefix with a reserved first segment or another character than
+   letters, digits, `_`, `-` and `/` fails the install with `Invalid
+   ROUTE_PREFIX` instead (see the reference).
 8. **Custom microservice trusts the caller** -- raw-websocket microservices are
    unauthenticated; gate destructive actions and validate tokens yourself.
 9. **Animated/WebGL tool degrades after navigating away and back a few times**
