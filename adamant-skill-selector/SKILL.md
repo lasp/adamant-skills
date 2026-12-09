@@ -5,7 +5,7 @@ description: Route Adamant framework tasks to the correct skill(s). Load this FI
 
 # Adamant Skill Selector
 
-You have 28 Adamant skills totaling ~26700 lines (with references). Loading all of them wastes context. This skill maps your task to the 1-2 skills you actually need.
+You have 29 Adamant skills totaling ~27500 lines (with references). Loading all of them wastes context. This skill maps your task to the 1-2 skills you actually need.
 
 **After reading this file, read the skill(s) indicated for your task. Do not load skills you don't need.**
 
@@ -228,6 +228,17 @@ Every passthrough accepts an optional path argument; see `CLAUDE.md` for the ful
 - `adamant-code-review` -- when the measurement decides a review
 - `adamant-spark-logic-packages` -- when the variants are SPARK extractions
 
+### Checking a state machine against its specification
+**Load:** `adamant-fsm-equivalence`
+- Product-state reachability of a component's machine (through its logic package and a
+  natively built driver) against a Python specification written from the document
+- Transition coverage of a unit test or regression run from recorded (state, input) lines
+- CRC, randomizer and parity code checked as GF(2)-linear maps against a reference function
+
+**Also load if needed:**
+- `adamant-spark-logic-packages` -- to extract the machine into pure functions first
+- `adamant-testing` -- to replay a counterexample through the tester component
+
 ### Code style checking and compliance
 **Load:** `adamant-style`
 - Ada style rules (gnat warnings, whitespace, short-circuit operators, casing)
@@ -278,6 +289,7 @@ Every passthrough accepts an optional path argument; see `CLAUDE.md` for the ful
 | Create system architecture from scratch | assembly-dev | framework-components |
 | Start a new Adamant project | project-setup | build-system |
 | Measure what a change costs on the target (image bytes, proof status, instruction count); compare two implementation forms | implementation-metrics | code-review, spark-logic-packages |
+| Prove a component's state machine equals its specification; find transitions the tests never exercised; check a CRC against its reference as a linear map | fsm-equivalence | spark-logic-packages, testing |
 | Run/monitor assembly at runtime | assembly-dev (runtime ref) | -- |
 | Debug running assembly misbehavior (hangs, stalls, crashes, watchdog faults) | debugging | assembly-dev (runtime ref) |
 | Interpret assembly runtime telemetry (events, queues) | assembly-dev (runtime ref) | debugging |
